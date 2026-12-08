@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/CharacterSelect.gd" id="1_select"]
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_select")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.07, 0.11, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 25.0
+offset_right = -40.0
+offset_bottom = -25.0
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.25, 0.2, 1)
+theme_override_font_sizes/font_size = 40
+text = "TEKKEN CUSTOM ARENA - SELECT FIGHTER"
+horizontal_alignment = 1
+
+[node name="SelectedNameLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "PLAYER 1: YOU (CUSTOM FACE)  VS  CPU: SHADOW STRIKER"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="CustomCard" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AvatarTexture" type="TextureRect" parent="VBoxContainer/HBoxContainer/CustomCard"]
+custom_minimum_size = Vector2(210, 210)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectCustomBtn" type="Button" parent="VBoxContainer/HBoxContainer/CustomCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT MY FIGHTER"
+
+[node name="UploadPhotoBtn" type="Button" parent="VBoxContainer/HBoxContainer/CustomCard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 19
+text = "UPLOAD YOUR PHOTO"
+
+[node name="Fighter2Card" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ColorBox2" type="ColorRect" parent="VBoxContainer/HBoxContainer/Fighter2Card"]
+custom_minimum_size = Vector2(210, 210)
+layout_mode = 2
+color = Color(0.55, 0.12, 0.18, 1)
+
+[node name="SelectF2Btn" type="Button" parent="VBoxContainer/HBoxContainer/Fighter2Card"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SHADOW STRIKER"
+
+[node name="Fighter3Card" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ColorBox3" type="ColorRect" parent="VBoxContainer/HBoxContainer/Fighter3Card"]
+custom_minimum_size = Vector2(210, 210)
+layout_mode = 2
+color = Color(0.15, 0.35, 0.7, 1)
+
+[node name="SelectF3Btn" type="Button" parent="VBoxContainer/HBoxContainer/Fighter3Card"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "IRON FIST"
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Upload your photo from gallery to put your face on the 3D fighter!"
+horizontal_alignment = 1
+
+[node name="FightButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(340, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_font_sizes/font_size = 30
+text = "GET READY FOR THE NEXT BATTLE"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CustomCard/SelectCustomBtn" to="." method="_on_select_custom_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CustomCard/UploadPhotoBtn" to="." method="_on_upload_photo_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Fighter2Card/SelectF2Btn" to="." method="_on_select_fighter2_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Fighter3Card/SelectF3Btn" to="." method="_on_select_fighter3_pressed"]
+[connection signal="pressed" from="VBoxContainer/FightButton" to="." method="_on_fight_button_pressed"]
