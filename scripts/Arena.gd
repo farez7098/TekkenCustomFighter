@@ -173,7 +173,7 @@ func setup_hud() -> void:
     combo_label = Label.new()
     combo_label.position = Vector2(45, 85)
     combo_label.size = Vector2(300, 50)
-    combo_label.add_theme_colors/font_color = Color(1, 0.85, 0.1)
+    combo_label.add_theme_color_override("font_color", Color(1, 0.85, 0.1))
     combo_label.add_theme_font_size_override("font_size", 32)
     combo_label.text = ""
     canvas.add_child(combo_label)
@@ -182,7 +182,7 @@ func setup_hud() -> void:
     center_banner.position = Vector2(340, 140)
     center_banner.size = Vector2(600, 90)
     center_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    center_banner.add_theme_colors/font_color = Color(1, 0.9, 0.2)
+    center_banner.add_theme_color_override("font_color", Color(1, 0.9, 0.2))
     center_banner.add_theme_font_size_override("font_size", 52)
     canvas.add_child(center_banner)
     
